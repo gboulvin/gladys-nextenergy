@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the NextEnergy integration, created from the Gladys JavaScript template.
+- NextEnergy dynamic contract: a price sensor (current and next hour, lowest, highest and average of the day, gas) polled every minute, read from the NextEnergy customer portal.
+- Energy contract template "NextEnergy dynamic contract" (delegated pricing, hourly prices, EUR).
+- Scene triggers `price_changed` and `negative_price`, scene actions `refresh_prices` and `cheapest_window`, and the `prices_today` dashboard widget.
+- "Test the NextEnergy connection" action; manifest texts, messages and documentation in English, French, German and Spanish; cover image.
+
+### Changed
+
+- SDK `@gladysassistant/integration-sdk` checked: already at its latest version (0.16.1).
+
+### Removed
+
+- The template demo code (weather station, switch, light, plug, motion sensor, camera, Open-Meteo).
 
 [Unreleased]: https://github.com/gboulvin/gladys-nextenergy/commits/main

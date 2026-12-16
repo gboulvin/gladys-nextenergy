@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - NextEnergy dynamic contract: a price sensor (current and next hour, lowest, highest and average of the day, gas) polled every minute, read from the NextEnergy customer portal.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo code (weather station, switch, light, plug, motion sensor, camera, Open-Meteo).
 
-[Unreleased]: https://github.com/gboulvin/gladys-nextenergy/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-nextenergy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-nextenergy/releases/tag/v1.1.0

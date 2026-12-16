@@ -3,177 +3,470 @@
   "type": "device",
   "name": "NextEnergy",
   "description": {
-    "en": "Contrat dynamique",
-    "fr": "Intégration NextEnergy pour Gladys Assistant.",
-    "de": "NextEnergy-Integration für Gladys Assistant.",
-    "es": "Integración de NextEnergy para Gladys Assistant."
+    "en": "Hourly prices of your NextEnergy dynamic energy contract",
+    "fr": "Prix horaires de votre contrat dynamique NextEnergy",
+    "de": "Stundenpreise Ihres dynamischen NextEnergy-Stromvertrags",
+    "es": "Precios por hora de su contrato dinámico de NextEnergy"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-nextenergy:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-nextenergy/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the login of your NextEnergy customer account (the one of the NextEnergy app). NextEnergy has no public API: the integration reads the prices the way the app does.",
+        "fr": "Connectez-vous avec l'identifiant de votre compte client NextEnergy (celui de l'application NextEnergy). NextEnergy n'a pas d'API publique : l'intégration lit les prix comme le fait l'application.",
+        "de": "Melden Sie sich mit den Zugangsdaten Ihres NextEnergy-Kundenkontos an (wie in der NextEnergy-App). NextEnergy hat keine öffentliche API: Die Integration liest die Preise wie die App.",
+        "es": "Inicie sesión con los datos de su cuenta de cliente de NextEnergy (la de la aplicación NextEnergy). NextEnergy no tiene API pública: la integración lee los precios como lo hace la aplicación."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.nextenergy.nl",
+          "label": {
+            "en": "NextEnergy website",
+            "fr": "Site de NextEnergy",
+            "de": "NextEnergy-Website",
+            "es": "Sitio web de NextEnergy"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The e-mail address of your NextEnergy account.",
+        "fr": "L'adresse e-mail de votre compte NextEnergy.",
+        "de": "Die E-Mail-Adresse Ihres NextEnergy-Kontos.",
+        "es": "El correo electrónico de su cuenta de NextEnergy."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "The password of your NextEnergy account.",
+        "fr": "Le mot de passe de votre compte NextEnergy.",
+        "de": "Das Passwort Ihres NextEnergy-Kontos.",
+        "es": "La contraseña de su cuenta de NextEnergy."
+      },
+      "required": true
     },
     {
-      "key": "unit",
+      "key": "cost_level",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Price shown",
+        "fr": "Prix affiché",
+        "de": "Angezeigter Preis",
+        "es": "Precio mostrado"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Market+ is the all-in price (market price, energy tax and VAT); Market is the raw exchange price.",
+        "fr": "Market+ est le prix tout compris (marché, taxe énergie et TVA) ; Market est le prix brut de la bourse.",
+        "de": "Market+ ist der Gesamtpreis (Marktpreis, Energiesteuer und MwSt.); Market ist der reine Börsenpreis.",
+        "es": "Market+ es el precio total (mercado, impuesto energético e IVA); Market es el precio bruto de la bolsa."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "market_plus",
+      "options": [
+        {
+          "value": "market_plus",
+          "label": {
+            "en": "Market+ (all-in)",
+            "fr": "Market+ (tout compris)",
+            "de": "Market+ (Gesamtpreis)",
+            "es": "Market+ (todo incluido)"
+          }
+        },
+        {
+          "value": "market",
+          "label": {
+            "en": "Market (exchange price)",
+            "fr": "Market (prix de bourse)",
+            "de": "Market (Börsenpreis)",
+            "es": "Market (precio de bolsa)"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the NextEnergy connection",
+        "fr": "Tester la connexion NextEnergy",
+        "de": "NextEnergy-Verbindung testen",
+        "es": "Probar la conexión con NextEnergy"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_changed",
+      "label": {
+        "en": "Hourly price changed",
+        "fr": "Le prix horaire a changé",
+        "de": "Stundenpreis geändert",
+        "es": "El precio por hora cambió"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new hour starts with a new electricity price.",
+        "fr": "Une nouvelle heure commence avec un nouveau prix.",
+        "de": "Eine neue Stunde beginnt mit einem neuen Strompreis.",
+        "es": "Empieza una nueva hora con un nuevo precio."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Price sensor",
+            "fr": "Capteur de prix",
+            "de": "Preissensor",
+            "es": "Sensor de precio"
+          }
         },
         {
-          "key": "target",
+          "key": "level",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisstufe",
+            "es": "Nivel de precio"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "cheap",
+              "label": {
+                "en": "Cheap",
+                "fr": "Bas",
+                "de": "Günstig",
+                "es": "Barato"
+              }
+            },
+            {
+              "value": "normal",
+              "label": {
+                "en": "Normal",
+                "fr": "Normal",
+                "de": "Normal",
+                "es": "Normal"
+              }
+            },
+            {
+              "value": "expensive",
+              "label": {
+                "en": "Expensive",
+                "fr": "Élevé",
+                "de": "Teuer",
+                "es": "Caro"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "next_price",
+          "type": "number",
+          "label": {
+            "en": "Next hour price (EUR/kWh)",
+            "fr": "Prix de l'heure suivante (EUR/kWh)",
+            "de": "Preis der nächsten Stunde (EUR/kWh)",
+            "es": "Precio de la próxima hora (EUR/kWh)"
+          }
+        },
+        {
+          "key": "level",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisstufe",
+            "es": "Nivel de precio"
+          }
+        },
+        {
+          "key": "hour",
+          "type": "number",
+          "label": {
+            "en": "Hour (0-23)",
+            "fr": "Heure (0-23)",
+            "de": "Stunde (0-23)",
+            "es": "Hora (0-23)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "negative_price",
+      "label": {
+        "en": "Negative price",
+        "fr": "Prix négatif",
+        "de": "Negativer Preis",
+        "es": "Precio negativo"
+      },
+      "description": {
+        "en": "The price of the new hour is below zero: consuming pays.",
+        "fr": "Le prix de la nouvelle heure est négatif : consommer rapporte.",
+        "de": "Der Preis der neuen Stunde ist negativ: Verbrauch wird vergütet.",
+        "es": "El precio de la nueva hora es negativo: consumir da dinero."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Price sensor",
+            "fr": "Capteur de prix",
+            "de": "Preissensor",
+            "es": "Sensor de precio"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Price (EUR/kWh)",
+            "fr": "Prix (EUR/kWh)",
+            "de": "Preis (EUR/kWh)",
+            "es": "Precio (EUR/kWh)"
+          }
+        },
+        {
+          "key": "next_price",
+          "type": "number",
+          "label": {
+            "en": "Next hour price (EUR/kWh)",
+            "fr": "Prix de l'heure suivante (EUR/kWh)",
+            "de": "Preis der nächsten Stunde (EUR/kWh)",
+            "es": "Precio de la próxima hora (EUR/kWh)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisstufe",
+            "es": "Nivel de precio"
+          }
+        },
+        {
+          "key": "hour",
+          "type": "number",
+          "label": {
+            "en": "Hour (0-23)",
+            "fr": "Heure (0-23)",
+            "de": "Stunde (0-23)",
+            "es": "Hora (0-23)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh the prices",
+        "fr": "Actualiser les prix",
+        "de": "Preise aktualisieren",
+        "es": "Actualizar los precios"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the prices from NextEnergy again.",
+        "fr": "Relit les prix depuis NextEnergy.",
+        "de": "Liest die Preise erneut von NextEnergy.",
+        "es": "Vuelve a leer los precios de NextEnergy."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Current price (EUR/kWh)",
+            "fr": "Prix actuel (EUR/kWh)",
+            "de": "Aktueller Preis (EUR/kWh)",
+            "es": "Precio actual (EUR/kWh)"
+          }
+        },
+        {
+          "key": "level",
+          "type": "string",
+          "label": {
+            "en": "Price level",
+            "fr": "Niveau de prix",
+            "de": "Preisstufe",
+            "es": "Nivel de precio"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cheapest_window",
+      "label": {
+        "en": "Find the cheapest hours",
+        "fr": "Trouver les heures les moins chères",
+        "de": "Günstigste Stunden finden",
+        "es": "Buscar las horas más baratas"
+      },
+      "description": {
+        "en": "Finds the cheapest run of consecutive hours from now on.",
+        "fr": "Trouve la série d'heures consécutives la moins chère à partir de maintenant.",
+        "de": "Findet die günstigste Folge aufeinanderfolgender Stunden ab jetzt.",
+        "es": "Busca la serie de horas consecutivas más barata a partir de ahora."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "hours",
+          "type": "number",
+          "required": true,
+          "default": 3,
+          "min": 1,
+          "max": 12,
+          "label": {
+            "en": "Duration (hours)",
+            "fr": "Durée (heures)",
+            "de": "Dauer (Stunden)",
+            "es": "Duración (horas)"
+          },
+          "description": {
+            "en": "How many consecutive hours you need.",
+            "fr": "Nombre d'heures consécutives voulues.",
+            "de": "Wie viele aufeinanderfolgende Stunden Sie brauchen.",
+            "es": "Cuántas horas consecutivas necesita."
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "starts_at",
+          "type": "string",
+          "label": {
+            "en": "Start (ISO date)",
+            "fr": "Début (date ISO)",
+            "de": "Beginn (ISO-Datum)",
+            "es": "Inicio (fecha ISO)"
+          }
+        },
+        {
+          "key": "ends_at",
+          "type": "string",
+          "label": {
+            "en": "End (ISO date)",
+            "fr": "Fin (date ISO)",
+            "de": "Ende (ISO-Datum)",
+            "es": "Fin (fecha ISO)"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average price (EUR/kWh)",
+            "fr": "Prix moyen (EUR/kWh)",
+            "de": "Durchschnittspreis (EUR/kWh)",
+            "es": "Precio medio (EUR/kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "prices_today",
+      "label": {
+        "en": "Electricity prices today",
+        "fr": "Prix de l'électricité du jour",
+        "de": "Strompreise heute",
+        "es": "Precios de la electricidad hoy"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Current price, chart of the day, cheapest and priciest hours.",
+        "fr": "Prix actuel, courbe du jour, heures les moins et plus chères.",
+        "de": "Aktueller Preis, Tageskurve, günstigste und teuerste Stunden.",
+        "es": "Precio actual, gráfico del día, horas más baratas y más caras."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["NL"],
+  "energy_contracts": {
+    "templates": [
+      {
+        "key": "nextenergy-dynamic",
+        "name": {
+          "en": "NextEnergy dynamic contract",
+          "fr": "Contrat dynamique NextEnergy",
+          "de": "NextEnergy dynamischer Vertrag",
+          "es": "Contrato dinámico de NextEnergy"
+        },
+        "country": "NL",
+        "currency": "EUR",
+        "timezone": "Europe/Amsterdam",
+        "pricing_mode": "delegated",
+        "version": "1",
+        "inputs": [
+          {
+            "key": "cost_level",
+            "type": "select",
+            "options": ["market_plus", "market"]
+          }
+        ]
+      }
+    ]
+  }
 }

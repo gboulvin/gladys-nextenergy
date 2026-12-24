@@ -1,6 +1,6 @@
 {
   "name": "gladys-nextenergy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "NextEnergy dynamic contract prices for Gladys Assistant.",
   "type": "module",
